@@ -1,4 +1,4 @@
-<div class="grid md:grid-cols-2 gap-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <x-stat-card
         title="Total Income"
         :value="'Rp '.number_format($totalIncome,0,',','.')"

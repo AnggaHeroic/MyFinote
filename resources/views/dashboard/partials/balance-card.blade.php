@@ -11,7 +11,7 @@
         Current Balance
     </p>
 
-    <h1 class="text-5xl font-bold mt-2">
+    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mt-2 break-words">
         Rp {{ number_format($balance,0,',','.') }}
     </h1>
 </div>
