@@ -3,8 +3,11 @@
         Monthly Cash Flow
     </h3>
 
-    <div
-        class="h-64 md:h-80 flex items-center justify-center text-slate-400">
-        Chart.js Area
+    <div class="h-64 md:h-80">
+        <canvas
+            id="cashFlowChart"
+            data-income="{{ $totalIncome }}"
+            data-expense="{{ $totalExpense }}">
+        </canvas>
     </div>
 </div>

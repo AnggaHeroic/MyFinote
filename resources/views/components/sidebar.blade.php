@@ -1,3 +1,19 @@
+@php
+
+$dashboardActive =
+    request()->routeIs('dashboard');
+
+$walletActive =
+    request()->routeIs('wallets.*');
+
+$transactionActive =
+    request()->routeIs('transactions.*');
+
+$reportActive =
+    request()->routeIs('reports.*');
+
+@endphp
+
 {{-- Overlay Mobile --}}
 <div
     id="sidebarOverlay"
@@ -41,22 +57,30 @@
 
     <nav class="p-4 space-y-2">
         <a href="{{ route('dashboard') }}"
-            class="block px-4 py-3 rounded-xl bg-emerald-500 text-white">
+            class="block px-4 py-3 rounded-xl {{ $dashboardActive
+            ? 'bg-emerald-500 text-white'
+            : 'hover:bg-slate-800 text-slate-200' }}">
             Dashboard
         </a>
 
         <a href="{{ route('wallets.index') }}"
-            class="block px-4 py-3 rounded-xl hover:bg-slate-800">
+            class="block px-4 py-3 rounded-xl {{ $walletActive
+            ? 'bg-emerald-500 text-white'
+            : 'hover:bg-slate-800 text-slate-200' }}">
             Wallets
         </a>
 
         <a href="{{ route('transactions.index') }}"
-            class="block px-4 py-3 rounded-xl hover:bg-slate-800">
+            class="block px-4 py-3 rounded-xl {{ $transactionActive
+            ? 'bg-emerald-500 text-white'
+            : 'hover:bg-slate-800 text-slate-200' }}">
             Transactions
         </a>
 
         <a href="{{ route('reports.index') }}"
-            class="block px-4 py-3 rounded-xl hover:bg-slate-800">
+            class="block px-4 py-3 rounded-xl {{ $reportActive
+            ? 'bg-emerald-500 text-white'
+            : 'hover:bg-slate-800 text-slate-200' }}">
             Reports
         </a>
     </nav>
