@@ -1,46 +1,48 @@
 @php
-
-$dashboardActive =
-    request()->routeIs('dashboard');
-
-$walletActive =
-    request()->routeIs('wallets.*');
-
-$transactionActive =
-    request()->routeIs('transactions.*');
-
-$reportActive =
-    request()->routeIs('reports.*');
-
+    $menus = [
+        [
+            'label' => 'Dashboard',
+            'route' => 'dashboard',
+            'active' => 'dashboard',
+        ],
+        [
+            'label' => 'Wallets',
+            'route' => 'wallets.index',
+            'active' => 'wallets.*',
+        ],
+        [
+            'label' => 'Transactions',
+            'route' => 'transactions.index',
+            'active' => 'transactions.*',
+        ],
+        [
+            'label' => 'Reports',
+            'route' => 'reports.index',
+            'active' => 'reports.*',
+        ],
+    ];
 @endphp
 
-{{-- Overlay Mobile --}}
+{{-- Mobile overlay --}}
 <div
     id="sidebarOverlay"
-    class="hidden fixed inset-0 bg-black/50 z-40 lg:hidden">
+    class="fixed inset-0 z-40 hidden bg-slate-950/60 lg:hidden">
 </div>
 
-{{-- Sidebar Mobile --}}
+{{-- Mobile sidebar --}}
 <aside
     id="mobileSidebar"
-    class="
-        fixed
-        top-0
-        left-0
-        z-50
-        h-screen
-        w-64
-        bg-slate-900
-        text-slate-200
-        transform
-        -translate-x-full
-        transition-transform
-        duration-300
-        lg:hidden
-    ">
+    class="fixed inset-y-0 left-0 z-50 flex h-screen w-72
+           -translate-x-full flex-col overflow-y-auto
+           bg-slate-900 text-slate-200 shadow-xl
+           transition-transform duration-300 ease-in-out lg:hidden">
 
-    <div class="flex items-center justify-between p-6 border-b border-slate-800">
+    <div
+        class="flex items-start justify-between
+               border-b border-slate-800 p-6">
+
         <div>
+
             <h1 class="text-2xl font-bold text-emerald-400">
                 MyFinote
             </h1>
@@ -48,59 +50,74 @@ $reportActive =
             <p class="text-sm text-slate-400">
                 Personal Finance Manager
             </p>
+
         </div>
 
-        <button id="closeSidebar">
-            ✕
+        <button
+            type="button"
+            id="closeSidebar"
+            class="rounded-lg p-2 text-slate-400
+                   transition hover:bg-slate-800 hover:text-white"
+            aria-label="Close sidebar">
+
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2">
+
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 18 18 6M6 6l12 12"
+                />
+            </svg>
+
         </button>
+
     </div>
 
-    <nav class="p-4 space-y-2">
-        <a href="{{ route('dashboard') }}"
-            class="block px-4 py-3 rounded-xl {{ $dashboardActive
-            ? 'bg-emerald-500 text-white'
-            : 'hover:bg-slate-800 text-slate-200' }}">
-            Dashboard
+    <nav class="space-y-2 p-4">
+
+        @foreach($menus as $menu)
+
+            <a
+                href="{{ route($menu['route']) }}"
+                class="block rounded-xl px-4 py-3 transition
+                    {{ request()->routeIs($menu['active'])
+                        ? 'bg-emerald-500 font-medium text-white'
+                        : 'text-slate-200 hover:bg-slate-800 hover:text-white'
+                    }}">
+
+                {{ $menu['label'] }}
+
+            </a>
+
+        @endforeach
+
+        <a
+            href="#"
+            class="block rounded-xl px-4 py-3
+                   text-slate-200 transition
+                   hover:bg-slate-800 hover:text-white">
+
+            Settings
+
         </a>
 
-        <a href="{{ route('wallets.index') }}"
-            class="block px-4 py-3 rounded-xl {{ $walletActive
-            ? 'bg-emerald-500 text-white'
-            : 'hover:bg-slate-800 text-slate-200' }}">
-            Wallets
-        </a>
-
-        <a href="{{ route('transactions.index') }}"
-            class="block px-4 py-3 rounded-xl {{ $transactionActive
-            ? 'bg-emerald-500 text-white'
-            : 'hover:bg-slate-800 text-slate-200' }}">
-            Transactions
-        </a>
-
-        <a href="{{ route('reports.index') }}"
-            class="block px-4 py-3 rounded-xl {{ $reportActive
-            ? 'bg-emerald-500 text-white'
-            : 'hover:bg-slate-800 text-slate-200' }}">
-            Reports
-        </a>
     </nav>
+
 </aside>
 
-{{-- Sidebar Desktop --}}
+{{-- Desktop sidebar --}}
 <aside
-    class="
-        hidden
-        lg:flex
-        flex-col
-        w-64
-        h-screen
-        bg-slate-900
-        text-slate-200
-        flex-shrink-0
-        overflow-y-auto
-    ">
+    class="hidden h-screen w-64 shrink-0 flex-col
+           overflow-y-auto bg-slate-900 text-slate-200 lg:flex">
 
-    <div class="p-6 border-b border-slate-800">
+    <div class="border-b border-slate-800 p-6">
+
         <h1 class="text-2xl font-bold text-emerald-400">
             MyFinote
         </h1>
@@ -108,27 +125,37 @@ $reportActive =
         <p class="text-sm text-slate-400">
             Personal Finance Manager
         </p>
+
     </div>
 
-    <nav class="p-4 space-y-2">
-        <a href="{{ route('dashboard') }}"
-            class="block px-4 py-3 rounded-xl bg-emerald-500 text-white">
-            Dashboard
+    <nav class="space-y-2 p-4">
+
+        @foreach($menus as $menu)
+
+            <a
+                href="{{ route($menu['route']) }}"
+                class="block rounded-xl px-4 py-3 transition
+                    {{ request()->routeIs($menu['active'])
+                        ? 'bg-emerald-500 font-medium text-white'
+                        : 'text-slate-200 hover:bg-slate-800 hover:text-white'
+                    }}">
+
+                {{ $menu['label'] }}
+
+            </a>
+
+        @endforeach
+
+        <a
+            href="#"
+            class="block rounded-xl px-4 py-3
+                   text-slate-200 transition
+                   hover:bg-slate-800 hover:text-white">
+
+            Settings
+
         </a>
 
-        <a href="{{ route('wallets.index') }}"
-            class="block px-4 py-3 rounded-xl hover:bg-slate-800">
-            Wallets
-        </a>
-
-        <a href="{{ route('transactions.index') }}"
-            class="block px-4 py-3 rounded-xl hover:bg-slate-800">
-            Transactions
-        </a>
-
-        <a href="{{ route('reports.index') }}"
-            class="block px-4 py-3 rounded-xl hover:bg-slate-800">
-            Reports
-        </a>
     </nav>
+
 </aside>

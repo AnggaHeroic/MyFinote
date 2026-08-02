@@ -3,11 +3,29 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Wallet extends Model
 {
-    public function transactions()
+    protected $fillable = [
+        'wallet_category_id',
+        'name',
+        'balance',
+        'description',
+    ];
+
+    protected function casts(): array
     {
-        return $this->hasMany(Transaction::class);
+        return [
+            'balance' => 'decimal:2',
+        ];
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(
+            WalletCategory::class,
+            'wallet_category_id'
+        );
     }
 }

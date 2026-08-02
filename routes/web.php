@@ -16,3 +16,6 @@ Route::view('/transactions', 'transactions.index')
 
 Route::view('/reports', 'reports.index')
     ->name('reports.index');
+
+Route::resource('wallets', WalletController::class)
+    ->except('show');
