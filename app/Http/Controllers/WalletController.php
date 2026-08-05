@@ -7,13 +7,11 @@ use App\Models\WalletCategory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Validation\Rule;
 
 class WalletController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): View
     {
         $wallets = Wallet::with('category')
             ->latest()
@@ -27,19 +25,13 @@ class WalletController extends Controller
         ));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): View
     {
         $categories = WalletCategory::orderBy('name')->get();
         return view('wallets.create', compact('categories'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'wallet_category_id' => [
@@ -61,27 +53,34 @@ class WalletController extends Controller
                 'string',
                 'max:500',
             ],
+            'accent_color' => [
+                'required',
+                Rule::in([
+                    'bg-emerald-500',
+                    'bg-blue-500',
+                    'bg-purple-500',
+                    'bg-orange-500',
+                    'bg-yellow-500',
+                    'bg-red-500',
+                    'bg-slate-500',
+                    'bg-cyan-500',
+                ]),
+            ],
         ]);
 
         Wallet::create($validated);
 
         return redirect()
             ->route('wallets.index')
-            ->with('success', 'Wallet berhasil ditambahkan.');
+            ->with('success', 'Wallet created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
         
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Wallet $wallet)
+    public function edit(Wallet $wallet): View
     {
         $categories = WalletCategory::orderBy('name')->get();
 
@@ -91,9 +90,6 @@ class WalletController extends Controller
         ));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Wallet $wallet): RedirectResponse 
     {
         $validated = $request->validate([
@@ -116,24 +112,25 @@ class WalletController extends Controller
                 'string',
                 'max:500',
             ],
+            'accent_color' => [
+                'required',
+                'string',
+            ],
         ]);
 
         $wallet->update($validated);
 
         return redirect()
             ->route('wallets.index')
-            ->with('success', 'Wallet berhasil diperbarui.');
+            ->with('success', 'Wallet updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Wallet $wallet)
+    public function destroy(Wallet $wallet): RedirectResponse
     {
         $wallet->delete();
 
         return redirect()
             ->route('wallets.index')
-            ->with('success', 'Wallet berhasil dihapus.');
+            ->with('success', 'Wallet deleted successfully.');
     }
 }

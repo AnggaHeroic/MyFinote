@@ -12,6 +12,7 @@ class Wallet extends Model
         'name',
         'balance',
         'description',
+        'accent_color',
     ];
 
     protected function casts(): array

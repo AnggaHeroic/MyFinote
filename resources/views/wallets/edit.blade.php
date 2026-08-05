@@ -32,10 +32,16 @@
                 </a>
 
                 <button
-                    type="submit"
+                    type="button"
+                    data-confirm
+                    data-confirm-title="Edit Wallet"
+                    data-confirm-message="Are you sure you want to save the changes to this wallet?"
+                    data-confirm-button="Save"
+                    data-confirm-type="primary"
                     class="rounded-xl bg-emerald-500 px-5 py-3
-                           font-medium text-white hover:bg-emerald-600">
-                    Update Wallet
+                        font-medium text-white transition
+                        hover:bg-emerald-600">
+                    Save Changes
                 </button>
 
             </div>

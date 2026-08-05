@@ -1,40 +1,9 @@
-import Chart from 'chart.js/auto';
-const chartCanvas = document.getElementById('cashFlowChart');
-if (chartCanvas) {
-    const income =
-        Number(chartCanvas.dataset.income);
+import { initChart } from './components/chart';
+import { initSidebar } from './components/sidebar';
+import { initConfirmDialog } from './components/confirm-dialog';
 
-    const expense =
-        Number(chartCanvas.dataset.expense);
-
-    new Chart(chartCanvas, {
-        type: 'bar',
-
-        data: {
-            labels: [
-                'Income',
-                'Expense'
-            ],
-
-            datasets: [{
-                label: 'Amount (Rp)',
-                data: [
-                    income,
-                    expense
-                ],
-                borderWidth: 1
-            }]
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-
-            plugins: {
-                legend: {
-                    display: false
-                }
-            }
-        }
-    });
-}
+document.addEventListener('DOMContentLoaded', () => {
+    initChart();
+    initSidebar();
+    initConfirmDialog();
+});

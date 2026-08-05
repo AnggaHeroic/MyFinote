@@ -21,6 +21,9 @@ return new class extends Migration
             $table->decimal('balance', 15, 2)
                 ->default(0);
 
+            $table->string('accent_color')
+                ->default('bg-emerald-500');
+
             $table->text('description')
                 ->nullable();
             $table->timestamps();
